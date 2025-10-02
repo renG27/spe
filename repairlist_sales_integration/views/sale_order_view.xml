@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_inherit_repairlist_integration" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.repairlist.integration</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="repair_list_id"/>
+                    <button name="action_load_repair_list"
+                            string="Load from Repair List"
+                            type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('repair_list_id', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
